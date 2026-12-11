@@ -126,7 +126,6 @@ ${bullets.map((x) => `        <li><div>${inline(x)}</div></li>`).join('\n')}
     </div>
     <div class="panel">
       <div class="meta">${metaCells.map(([k, v]) => `<div><span class="mono">${esc(k)}</span><b>${esc(cap(v))}</b></div>`).join('')}</div>
-      ${tags.length ? chips(tags) : ''}
       ${source ? `<a class="btn" href="${esc(source)}">Source on GitHub <b>${linkSvg}</b></a>` : ''}
     </div>
   </article>`;
