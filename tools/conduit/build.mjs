@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds index.html from content/*.md and page-structure.md.
+// Builds index.html from content/*.md (incl. content/page-structure.md).
 // Usage: node tools/conduit/build.mjs
 // No dependencies. Edit the markdown, run this, refresh the page.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -240,11 +240,11 @@ const SECTIONS = {
   experience: { id: 'experience', nav: 'Experience', render: experience },
   skills: { id: 'skills', nav: 'Skills', render: skills },
 };
-const order = read('page-structure.md').split('\n')
+const order = read('content/page-structure.md').split('\n')
   .map((l) => l.match(/^\s*\d+\.\s*(.+?)\s*$/)).filter(Boolean).map((m) => m[1]);
 const unknown = order.filter((s) => !SECTIONS[s.toLowerCase()]);
 if (unknown.length) {
-  console.error(`page-structure.md lists sections this script doesn't know: ${unknown.join(', ')}`);
+  console.error(`content/page-structure.md lists sections this script doesn't know: ${unknown.join(', ')}`);
   process.exit(1);
 }
 const used = order.map((label) => ({ label, ...SECTIONS[label.toLowerCase()] }));
