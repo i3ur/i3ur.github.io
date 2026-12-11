@@ -38,6 +38,8 @@ h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut
 .shipped{list-style:none;padding:0;margin:0}
 .shipped li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .shipped li span{color:var(--muted);font-size:.9rem}
+.shipped img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.shipped .t{flex:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .skills p{margin:0 0 8px}
 footer{margin-top:56px;color:var(--muted);font-size:.85rem}
 @media print{
@@ -149,11 +151,11 @@ footer{margin-top:56px;color:var(--muted);font-size:.85rem}
 
 <h2>Products shipped at scale</h2>
 <ul class="shipped">
-  <li><a href="https://www.angrydynomiteslab.com/craft-world/">Craft World</a><span>VOYA Games · Unity, TypeScript · live</span></li>
-  <li><a href="https://www.king.com/game/candycrushjelly/">Candy Crush Jelly Saga</a><span>King · production C++</span></li>
-  <li><a href="https://www.king.com/game/blossomblast/">Blossom Blast Saga</a><span>King</span></li>
-  <li><a href="https://www.youtube.com/watch?v=zn697nsIvjA">Neon Seoul: Outrun</a><span>Playsnak · Unity VR, Steam</span></li>
-  <li><a href="https://www.youtube.com/watch?v=WVCUVxXBBS4">Wanted Killer VR</a><span>Playsnak · Unity VR, Steam</span></li>
+  <li><img src="img/craft-world.jpg" alt="Craft World" loading="lazy"><div class="t"><a href="https://www.angrydynomiteslab.com/craft-world/">Craft World</a><span>VOYA Games · Unity, TypeScript · live</span></div></li>
+  <li><img src="img/candy-crush-jelly.webp" alt="Candy Crush Jelly Saga" loading="lazy"><div class="t"><a href="https://www.king.com/game/candycrushjelly/">Candy Crush Jelly Saga</a><span>King · production C++</span></div></li>
+  <li><img src="img/blossom-blast.webp" alt="Blossom Blast Saga" loading="lazy"><div class="t"><a href="https://www.king.com/game/blossomblast/">Blossom Blast Saga</a><span>King</span></div></li>
+  <li><img src="img/neon-seoul.jpg" alt="Neon Seoul: Outrun" loading="lazy"><div class="t"><a href="https://www.youtube.com/watch?v=zn697nsIvjA">Neon Seoul: Outrun</a><span>Playsnak · Unity VR, Steam</span></div></li>
+  <li><img src="img/wanted-killer.jpg" alt="Wanted Killer VR" loading="lazy"><div class="t"><a href="https://www.youtube.com/watch?v=WVCUVxXBBS4">Wanted Killer VR</a><span>Playsnak · Unity VR, Steam</span></div></li>
 </ul>
 
 <h2>Skills</h2>
