@@ -7,4 +7,4 @@
 - **Platforms:** iOS, Android, WebGL, Nintendo Switch, VR
 - **AI-assisted engineering:** coding agents, agentic workflows, MCP, custom agent skills
 - **Leadership:** technical leadership, architecture reviews, code review, mentoring
-- **Languages:** English (fluent), German (B1), Ukrainian and Russian (native)
+- **Languages:** English (fluent), German (B1), Ukrainian (native), Russian (native)

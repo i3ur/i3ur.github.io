@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds portfolio-conduit.html from content/*.md and page-structure.md.
+// Builds index.html from content/*.md and page-structure.md.
 // Usage: node tools/conduit/build.mjs
 // No dependencies. Edit the markdown, run this, refresh the page.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const read = (p) => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, '\n');
-const OUT = 'portfolio-conduit.html';
+const OUT = 'index.html';
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
