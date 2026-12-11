@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Omarchy preview] Iurii Pavliuk · Software Engineer</title>
+<meta name="description" content="Software engineer who ships tools and live products people use, working AI-first with coding agents.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1b1d21; --muted:#5d636d; --line:#e4e1da; --card:#ffffff;
+  --accent:#c2410c; --chip:#f1eee7;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111317; --fg:#e8e6e1; --muted:#9aa0a9; --line:#262a31; --card:#171a1f; --accent:#fb923c; --chip:#1f232a; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+header h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+header .role{color:var(--accent);font-weight:600;margin:0 0 18px}
+header p.lead{font-size:1.12rem;margin:0 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:56px 0 16px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 14px;margin:0 0 16px}
+.card h3{margin:0 0 2px;font-size:1.15rem;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.card ul{margin:0 0 12px;padding-left:20px}
+.card li{margin:0 0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.stat{border-left:3px solid var(--accent);padding:2px 10px}
+.stat b{display:block;font-size:1.1rem}
+.stat span{color:var(--muted);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--muted)}
+.shipped{list-style:none;padding:0;margin:0}
+.shipped li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shipped li span{color:var(--muted);font-size:.9rem}
+.shipped img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.shipped .t{flex:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.skills p{margin:0 0 8px}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{padding:0;max-width:none}
+  .card{break-inside:avoid;border-color:#ccc}
+  h2{margin-top:24px}
+  a{text-decoration:none}
+}
+</style>
+<style>
+/* Omarchy / Tokyo Night preview */
+:root,:root{--bg:#1a1b26;--fg:#a9b1d6;--muted:#565f89;--line:#32344a;--card:#16161e;--accent:#7aa2f7;--chip:#24283b;--green:#9ece6a;--pink:#bb9af7;--cyan:#7dcfff;--red:#f7768e;--yellow:#e0af68}
+body{font:14.5px/1.65 "JetBrainsMono Nerd Font","JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace;padding-top:34px}
+.bar{position:fixed;top:0;left:0;right:0;height:34px;background:var(--card);border-bottom:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:.8rem;z-index:10}
+.bar .ws{display:flex;gap:4px}.bar .ws b{padding:0 8px;border-radius:4px;color:var(--muted);font-weight:400}
+.bar .ws b.on{background:var(--accent);color:var(--bg)}
+.bar .mid{color:var(--fg)}.bar .r{color:var(--muted)}.bar .r i{font-style:normal;color:var(--green)}
+.wrap{max-width:900px;padding-top:36px}
+header h1{font-size:1.9rem;color:var(--fg);letter-spacing:0}
+header h1::before{content:"$ whoami  ";color:var(--green);font-size:.9rem;display:block;font-weight:400}
+header h1::after{content:"\2588";color:var(--accent);margin-left:6px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+header .role{color:var(--pink)}
+header p.lead{color:var(--fg)}
+a{text-decoration:none;color:var(--cyan);border-bottom:1px dotted var(--muted)}
+a:hover{color:var(--accent)}
+.links{padding:8px 12px;border:1px solid var(--line);border-radius:0;background:var(--card)}
+h2{color:var(--green);letter-spacing:0;text-transform:none;font-size:.95rem}
+h2::before{content:"~/ ";color:var(--muted)}
+.card{border:2px solid var(--line);border-radius:0;padding:0 18px 8px;position:relative}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:0 -18px 12px;padding:6px 18px;background:var(--chip);color:var(--accent);font-size:.95rem;border-bottom:2px solid var(--line)}
+.meta{color:var(--muted)}
+.chip{border-radius:0;color:var(--cyan);background:var(--chip);border:1px solid var(--line)}
+.chip::before{content:"#";color:var(--muted)}
+.stat{border-color:var(--yellow)}.stat b{color:var(--yellow)}
+.card b{color:var(--yellow);font-weight:600}
+.shipped li{border-color:var(--line)}
+.shipped img{border-radius:0;border:2px solid var(--line)}
+::selection{background:var(--accent);color:var(--bg)}
+footer{color:var(--muted)}footer::before{content:"> "}
+</style>
+</head>
+<body>
+<div class="bar"><div class="ws"><b class="on">1</b><b>2</b><b>3</b><b>4</b></div><div class="mid">Iurii Pavliuk · portfolio</div><div class="r"><i>●</i> tokyo-night · omarchy</div></div>
+<div class="wrap">
+
+<header>
+  <h1>Iurii Pavliuk</h1>
+  <p class="role">Software Engineer · AI-assisted development · Live products</p>
+  <p class="lead">I build tools and products that people actually use, and I work AI-first: I direct coding agents, review what they produce, and turn the lessons into guardrails for my team. I currently lead a team of three on Craft World, a live game with about 80,000 monthly players.</p>
+  <div class="links">
+    <a href="mailto:pavliuk.iurii@gmail.com">pavliuk.iurii@gmail.com</a>
+    <a href="https://linkedin.com/in/iurii-pavliuk">LinkedIn</a>
+    <a href="https://github.com/i3ur">GitHub</a>
+    <a href="https://i3ur.github.io/cv.pdf">CV (PDF)</a>
+    <a href="https://i3ur.github.io">i3ur.github.io</a>
+    <span>Potsdam, Germany</span>
+  </div>
+</header>
+
+<h2>Selected work</h2>
+
+<article class="card">
+  <h3>Career Suite: tools that keep AI-written CVs honest</h3>
+  <p class="meta">Side project · TypeScript, React, Node · built with coding agents · replacing the tools I use for my own job search · 2026</p>
+  <ul>
+    <li>A suite of career apps built around one rule: <b>facts are strict, wording is flexible.</b> Every career fact lives once in an evidence bank, and every CV wording has to match the fact it comes from.</li>
+    <li>A bank checker flags wording that adds a number the fact doesn't contain or uses a stronger verb than the fact supports, so AI-written text can't quietly overstate anything.</li>
+    <li>Monorepo with a shared data package (Zod schemas, which also generate JSON Schema for other languages), a shared React UI kit, and a home screen with a small JSON API that starts, stops and monitors every tool.</li>
+    <li>Privacy by design: personal data lives in a separate private repo, so the code can be public.</li>
+  </ul>
+  <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Zod</span><span class="chip">Vite</span><span class="chip">Vitest</span><span class="chip">Coding agents</span></div>
+  <p><a href="https://github.com/i3ur/career-suite">Source on GitHub</a></p>
+</article>
+
+<article class="card">
+  <h3>AI-assisted engineering, with human checks where they matter</h3>
+  <p class="meta">VOYA Games · Technical Lead · 2024 to present</p>
+  <ul>
+    <li>Promoted an AI-assisted workflow from specification to release across the team: directing coding agents, reviewing their output, and turning lessons into team guardrails.</li>
+    <li><b>Caught an agent-written database migration that would have broken live game clients.</b> Replaced it with a safe step-by-step rollout and added the rule to our <code>AGENTS.md</code>, so neither the agents nor the team repeat the mistake.</li>
+  </ul>
+  <div class="chips"><span class="chip">Coding agents</span><span class="chip">MCP</span><span class="chip">Agent skills</span><span class="chip">Code review</span></div>
+</article>
+
+<article class="card">
+  <h3>One simulation, two runtimes: Unity client and TypeScript/Node backend</h3>
+  <p class="meta">Craft World · VOYA Games · live on iOS, Android and web · ~80k monthly players</p>
+  <ul>
+    <li>Designed a shared C# production simulation that is shared by the Unity client and the TypeScript backend. It ships as a Unity package and runs on the backend through a Node API that executes C#/.NET.</li>
+    <li>Built client–server sync with optimistic updates, so players don't wait on server responses.</li>
+    <li>Responsible for four Unity upgrades on the live game, and for evaluating and upgrading Firebase, AppLovin, IAP and Addressables.</li>
+  </ul>
+  <div class="stats">
+    <div class="stat"><b>2.56% → 0.22%</b><span>crash rate</span></div>
+    <div class="stat"><b>~1.3 GB → ~750 MB</b><span>memory use</span></div>
+    <div class="stat"><b>30 / 60 FPS</b><span>stable on low-end / mid and high-end devices in the heaviest area</span></div>
+  </div>
+  <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">C# / .NET</span><span class="chip">Unity</span></div>
+  <p><a href="https://www.angrydynomiteslab.com/craft-world/">Craft World</a></p>
+</article>
+
+<article class="card">
+  <h3>Tools other developers use</h3>
+  <p class="meta">Unity Technologies and VOYA Games</p>
+  <ul>
+    <li><b>Remote Developer Panel</b>: a public Unity package for controlling development builds on connected devices from a desktop.</li>
+    <li><b>Runtime Bots School</b>: lets developers on the team create runtime bots that test their own features.</li>
+    <li><b>Sprite-baking editor tool</b>: bakes jungle tree sprites into optimised runtime textures, reducing GPU load and device heat.</li>
+  </ul>
+  <div class="chips"><span class="chip">Developer tooling</span><span class="chip">Testing</span><span class="chip">Automation</span></div>
+</article>
+
+<article class="card">
+  <h3>Operator tools in React and Node</h3>
+  <p class="meta">Volkswagen Group Future Center Europe · 2018 to 2020</p>
+  <ul>
+    <li>Built React/Node operator tools, Unity/C# VR prototypes and mobility projects in a design-thinking lab.</li>
+  </ul>
+  <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Prototyping</span></div>
+</article>
+
+<article class="card">
+  <h3>Consulting: 21 engagements across industries</h3>
+  <p class="meta">Unity Technologies · Senior Software Development Consultant · 2020 to 2024</p>
+  <ul>
+    <li>21 engagements across games, automotive, simulation and enterprise: project reviews, architecture reviews, embedded engineering and pre-sales evaluations.</li>
+    <li>Cut startup-to-first-interaction from <b>over 5 minutes to under 10 seconds</b>.</li>
+    <li>Ran live profiling and debugging sessions, and taught the tools and methods so customer engineers could continue independently.</li>
+  </ul>
+</article>
+
+<article class="card">
+  <h3>This website</h3>
+  <p class="meta">Built with coding agents · hosted on GitHub Pages</p>
+  <ul>
+    <li>Planned, written and built together with an AI agent, reviewed by me, and published with GitHub Pages.</li>
+  </ul>
+  <p><a href="https://github.com/i3ur/i3ur.github.io">Source on GitHub</a></p>
+</article>
+
+<h2>Products shipped at scale</h2>
+<ul class="shipped">
+  <li><img src="img/craft-world.jpg" alt="Craft World" loading="lazy"><div class="t"><a href="https://www.angrydynomiteslab.com/craft-world/">Craft World</a><span>VOYA Games · Unity, TypeScript · live</span></div></li>
+  <li><img src="img/candy-crush-jelly.webp" alt="Candy Crush Jelly Saga" loading="lazy"><div class="t"><a href="https://www.king.com/game/candycrushjelly/">Candy Crush Jelly Saga</a><span>King · production C++</span></div></li>
+  <li><img src="img/blossom-blast.webp" alt="Blossom Blast Saga" loading="lazy"><div class="t"><a href="https://www.king.com/game/blossomblast/">Blossom Blast Saga</a><span>King</span></div></li>
+  <li><img src="img/neon-seoul.jpg" alt="Neon Seoul: Outrun" loading="lazy"><div class="t"><a href="https://www.youtube.com/watch?v=zn697nsIvjA">Neon Seoul: Outrun</a><span>Playsnak · Unity VR, Steam</span></div></li>
+  <li><img src="img/wanted-killer.jpg" alt="Wanted Killer VR" loading="lazy"><div class="t"><a href="https://www.youtube.com/watch?v=WVCUVxXBBS4">Wanted Killer VR</a><span>Playsnak · Unity VR, Steam</span></div></li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages and web:</b> C#, TypeScript, JavaScript, C++, Node.js, React, GraphQL, REST, .NET</p>
+  <p><b>Data and infra:</b> PostgreSQL, Docker, GitHub Actions, Fastlane, Sentry, Firebase</p>
+  <p><b>AI:</b> coding agents (Cursor, Codex, Claude), agentic workflows, MCP, custom agent skills</p>
+  <p><b>Languages spoken:</b> English (fluent), German (B1, certified), Ukrainian and Russian (native)</p>
+</div>
+
+<footer>© 2026 Iurii Pavliuk</footer>
+</div>
+</body>
+</html>
