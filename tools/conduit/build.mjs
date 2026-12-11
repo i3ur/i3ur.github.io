@@ -100,6 +100,7 @@ ${rows.join('\n')}
 
 function projects(num, label, cls) {
   const text = read('content/projects/personal-projects.md');
+  const index = [];
   const items = h2Blocks(text).map((b) => {
     const [title, tagline] = b.title.includes(':') ? [b.title.slice(0, b.title.indexOf(':')), b.title.slice(b.title.indexOf(':') + 1).trim()] : [b.title, ''];
     const body = b.lines.map((l) => l.trim());
@@ -112,7 +113,9 @@ function projects(num, label, cls) {
     const lede = nonEmpty.filter((l) => l !== metaLine && !/^(Source|Tags):|^- /.test(l)).join(' ');
     const [kind, year, stack, ...rest] = meta;
     const metaCells = [['Year', year], ['Stack', stack], ...rest.map((r) => ['How', r])].filter(([, v]) => v);
-    return `  <article class="proj rv">
+    const id = 'project-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    index.push({ id, title, tagline, year });
+    return `  <article class="proj rv" id="${id}">
     <div>
       <div class="cat mono">${esc(kind || 'Project')}${year ? ` <span>/ ${esc(year)}</span>` : ''}</div>
       <h3>${inline(title)}</h3>
@@ -131,8 +134,11 @@ ${bullets.map((x) => `        <li><div>${inline(x)}</div></li>`).join('\n')}
   });
   return `<section class="${cls}" id="projects"><div class="in">
   <div class="shead rv">
-    <div><div class="eyebrow mono"><em>[${num}]</em> ${esc(label)}</div><h2>Built on my<br>own time.</h2></div>
+    <div><div class="eyebrow mono"><em>[${num}]</em> ${esc(label)}</div><h2>Built on my own time.</h2></div>
   </div>
+  <nav class="jump rv" aria-label="Projects">
+${index.map((p, i) => `    <a href="#${p.id}"><span class="mono"><em>${String(i + 1).padStart(2, '0')}</em>${p.year ? esc(p.year) : ''}</span><b>${inline(p.title)}</b><i aria-hidden="true">↓</i></a>`).join('\n')}
+  </nav>
   <div class="projects">
 ${items.join('\n')}
   </div>
@@ -146,16 +152,25 @@ function games(num, label, cls) {
   const [iName, iStudio, iTech, iLink, iImg] = ['product', 'studio', 'tech', 'link', 'image'];
   const studios = [...new Set(data.map((r) => r[iStudio]).filter(Boolean))];
   const list = studios.length > 1 ? `${studios.slice(0, -1).join(', ')} and ${studios.at(-1)}` : studios[0];
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cards = data.map((r) => {
-    const sub = r[iTech] || r[iStudio] || '';
-    const inner = `<div class="vis">${r[iStudio] ? `<span class="pill mono">${esc(r[iStudio])}</span>` : ''}${r[iImg] ? `<img src="${esc(r[iImg])}" alt="${esc(r[iName])}" loading="lazy">` : ''}</div><div class="txt"><div><h3>${esc(r[iName])}</h3><span class="mono">${esc(cap(sub))}</span></div>${r[iLink] ? linkIcon : ''}</div>`;
-    return r[iLink] ? `    <a class="game rv" href="${esc(r[iLink])}">${inner}</a>` : `    <div class="game rv">${inner}</div>`;
+    const platforms = splitList(r.platforms || '');
+    const tech = splitList(r[iTech] || '');
+    const inner = `<div class="vis">${r[iStudio] ? `<span class="pill mono">${esc(r[iStudio])}</span>` : ''}${r[iImg] ? `<img src="${esc(r[iImg])}" alt="${esc(r[iName])}" loading="lazy">` : ''}</div>`
+      + `<div class="txt"><div class="hd"><h3>${esc(r[iName])}</h3>${r[iLink] ? linkIcon : ''}</div>`
+      + (platforms.length ? `<div class="plat"><span class="mono">Platforms</span><span>${platforms.map(esc).join(' · ')}</span></div>` : '')
+      + (tech.length ? chips(tech) : '')
+      + `</div>`;
+    return r[iLink] ? `    <a class="game rv" id="game-${slug(r[iName])}" href="${esc(r[iLink])}">${inner}</a>` : `    <div class="game rv" id="game-${slug(r[iName])}">${inner}</div>`;
   });
   return `<section class="${cls}" id="games"><div class="in">
   <div class="shead rv">
-    <div><div class="eyebrow mono"><em>[${num}]</em> ${esc(label)}</div><h2>Products shipped<br>at scale.</h2></div>
+    <div><div class="eyebrow mono"><em>[${num}]</em> ${esc(label)}</div><h2>Products shipped at scale.</h2></div>
     ${list ? `<p>Games I worked on at ${esc(list)}.</p>` : ''}
   </div>
+  <nav class="jump rv" aria-label="Released games">
+${data.map((r, i) => `    <a href="#game-${slug(r[iName])}"><span class="mono"><em>${String(i + 1).padStart(2, '0')}</em>${esc(r[iStudio] || '')}</span><b>${esc(r[iName])}</b><i aria-hidden="true">↓</i></a>`).join('\n')}
+  </nav>
   <div class="games">
 ${cards.join('\n')}
   </div>

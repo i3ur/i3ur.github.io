@@ -47,8 +47,24 @@ nav.top .in{display:flex;align-items:center;justify-content:space-between;height
 .eyebrow::before{content:"";width:6px;height:6px;background:var(--or)}
 .eyebrow em{color:var(--or);font-style:normal}
 .light .eyebrow{color:var(--dkm)}
-.shead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
-.shead p{color:var(--fgm);max-width:38ch;margin:0 0 6px}
+.shead{display:flex;flex-direction:column;align-items:start;gap:18px;margin-bottom:56px}
+.shead p{color:var(--fgm);max-width:60ch;margin:0;font-size:1.05rem}
+/* project jump list */
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:-16px 0 40px}
+.jump a{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 48px 18px 18px;border:1px solid var(--lnd);border-radius:14px;background:rgba(255,255,255,.45);text-decoration:none;transition:border-color .2s,background .2s}
+[data-theme=light] .jump a{background:#fff}
+.jump a:hover,.jump a:focus-visible{border-color:var(--or)}
+.jump .mono{display:flex;gap:10px;color:var(--dkm);font-size:.62rem}.jump .mono em{color:var(--or);font-style:normal}
+.jump b{font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
+.jump small{color:var(--dks);font-size:.85rem;line-height:1.4}
+.jump i{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--lnd);font-style:normal;font-size:.8rem;transition:background .2s,color .2s,border-color .2s}
+.jump a:hover i,.jump a:focus-visible i{background:var(--or);border-color:var(--or);color:#fff}
+.proj,.game{scroll-margin-top:76px}
+.jump{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+section:not(.light) .jump a{border-color:var(--ln);background:var(--ink2)}
+section:not(.light) .jump a:hover,#games .jump a:focus-visible{border-color:var(--or)}
+section:not(.light) .jump .mono{color:var(--fgm)}
+section:not(.light) .jump i{border-color:var(--ln)}
 .light .shead p{color:var(--dkm)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--ln);border-radius:6px;padding:3px 9px;font-size:.75rem;color:var(--fgm)}
@@ -110,18 +126,20 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .game:nth-child(-n+2){grid-column:span 3}
 .game:hover,.game:focus-visible{border-color:#ff5b1f66;transform:translateY(-3px)}
 .game:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.game .vis{position:relative;aspect-ratio:16/10;background:var(--ink3);overflow:hidden}
-.game:nth-child(-n+2) .vis{aspect-ratio:16/9}
+.game .vis{position:relative;aspect-ratio:32/10;background:var(--ink3);overflow:hidden}
+.game:nth-child(-n+2) .vis{aspect-ratio:32/9}
 .game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.85);transition:transform .8s}
 [data-theme=light] .game img{filter:none}
 .game:hover img{transform:scale(1.04)}
 .game .pill{position:absolute;top:14px;left:14px;background:rgba(11,11,13,.75);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:6px;padding:4px 10px;color:#f4f4f2;display:flex;gap:8px;align-items:center;font-size:.6rem}
 .game .pill::before{content:"";width:5px;height:5px;background:var(--or)}
 [data-theme=light] .game .pill{background:rgba(255,255,255,.88);color:var(--fg)}
-.game .txt{display:flex;align-items:center;gap:16px;padding:18px 20px}
-.game .txt div{flex:1}
-.game h3{font-size:1.2rem;margin-bottom:4px}
-.game .mono{color:var(--fgm);font-size:.62rem}
+.game .txt{display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;flex:1}
+.game .hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.game h3{font-size:1.2rem}
+.game .plat{display:flex;align-items:baseline;gap:10px;font-size:.88rem;color:var(--fg)}
+.game .plat .mono{color:var(--fgm);font-size:.6rem;flex:none}
+.game .chips{margin-top:auto}
 [data-theme=light] .game{box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18)}
 
 /* experience */
@@ -167,18 +185,22 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media (max-width:1000px){
-  .nl,.place{display:none}
+  .place{display:none}
+  .nl{gap:20px}
   .hero-grid,.proj,.job,.earlier,.skills{grid-template-columns:1fr}
   .hero-grid,.proj{gap:40px}
   .panel{position:static}
   .job,.earlier{gap:16px}
   .games{grid-template-columns:1fr}
   .game,.game:nth-child(-n+2){grid-column:auto}
-  .game .vis,.game:nth-child(-n+2) .vis{aspect-ratio:16/9}
-  .shead{flex-direction:column;align-items:start;gap:16px}
+  .game .vis,.game:nth-child(-n+2) .vis{aspect-ratio:32/9}
 }
 @media (max-width:620px){
-  .in{padding:0 18px}section{padding:84px 0}.hero{padding:64px 0 84px}
+  .in{padding:0 18px}section{padding:84px 0}
+  nav.top .in{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:0;row-gap:4px}
+  .nl{order:3;width:100%;gap:16px;font-size:.84rem;overflow-x:auto;white-space:nowrap;padding:8px 0 12px;scrollbar-width:none}
+  .nl::-webkit-scrollbar{display:none}
+  .proj,.game{scroll-margin-top:110px}.hero{padding:64px 0 84px}
   .panel .meta{grid-template-columns:1fr}
   .earlier li{flex-direction:column;gap:2px}
 }
@@ -214,10 +236,15 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 
 <section class="light" id="projects"><div class="in">
   <div class="shead rv">
-    <div><div class="eyebrow mono"><em>[02]</em> Personal projects</div><h2>Built on my<br>own time.</h2></div>
+    <div><div class="eyebrow mono"><em>[02]</em> Personal projects</div><h2>Built on my own time.</h2></div>
   </div>
+  <nav class="jump rv" aria-label="Projects">
+    <a href="#project-career-suite"><span class="mono"><em>01</em>2026</span><b>Career Suite</b><i aria-hidden="true">↓</i></a>
+    <a href="#project-stash"><span class="mono"><em>02</em>2026</span><b>Stash</b><i aria-hidden="true">↓</i></a>
+    <a href="#project-lead-week"><span class="mono"><em>03</em>2026</span><b>Lead Week</b><i aria-hidden="true">↓</i></a>
+  </nav>
   <div class="projects">
-  <article class="proj rv">
+  <article class="proj rv" id="project-career-suite">
     <div>
       <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Career Suite</h3>
@@ -237,7 +264,7 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
       <a class="btn" href="https://github.com/i3ur/career-suite" target="_blank" rel="noopener">Source on GitHub <b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></b></a>
     </div>
   </article>
-  <article class="proj rv">
+  <article class="proj rv" id="project-stash">
     <div>
       <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Stash</h3>
@@ -256,7 +283,7 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
       <a class="btn" href="https://github.com/i3ur/stash" target="_blank" rel="noopener">Source on GitHub <b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></b></a>
     </div>
   </article>
-  <article class="proj rv">
+  <article class="proj rv" id="project-lead-week">
     <div>
       <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Lead Week</h3>
@@ -280,15 +307,22 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 
 <section class="" id="games"><div class="in">
   <div class="shead rv">
-    <div><div class="eyebrow mono"><em>[03]</em> Released games</div><h2>Products shipped<br>at scale.</h2></div>
+    <div><div class="eyebrow mono"><em>[03]</em> Released games</div><h2>Products shipped at scale.</h2></div>
     <p>Games I worked on at VOYA Games, King and Playsnak.</p>
   </div>
+  <nav class="jump rv" aria-label="Released games">
+    <a href="#game-craft-world"><span class="mono"><em>01</em>VOYA Games</span><b>Craft World</b><i aria-hidden="true">↓</i></a>
+    <a href="#game-candy-crush-jelly-saga"><span class="mono"><em>02</em>King</span><b>Candy Crush Jelly Saga</b><i aria-hidden="true">↓</i></a>
+    <a href="#game-blossom-blast-saga"><span class="mono"><em>03</em>King</span><b>Blossom Blast Saga</b><i aria-hidden="true">↓</i></a>
+    <a href="#game-neon-seoul-outrun"><span class="mono"><em>04</em>Playsnak</span><b>Neon Seoul: Outrun</b><i aria-hidden="true">↓</i></a>
+    <a href="#game-wanted-killer-vr"><span class="mono"><em>05</em>Playsnak</span><b>Wanted Killer VR</b><i aria-hidden="true">↓</i></a>
+  </nav>
   <div class="games">
-    <a class="game rv" href="https://www.angrydynomiteslab.com/craft-world/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">VOYA Games</span><img src="img/craft-world.jpg" alt="Craft World" loading="lazy"></div><div class="txt"><div><h3>Craft World</h3><span class="mono">Unity, C#, Node, TypeScript, AWS, Postgres, GraphQL, Docker</span></div><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div></a>
-    <a class="game rv" href="https://www.king.com/game/candycrushjelly/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">King</span><img src="img/candy-crush-jelly.webp" alt="Candy Crush Jelly Saga" loading="lazy"></div><div class="txt"><div><h3>Candy Crush Jelly Saga</h3><span class="mono">C++, Fiction Factory</span></div><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div></a>
-    <a class="game rv" href="https://www.king.com/game/blossomblast/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">King</span><img src="img/blossom-blast.webp" alt="Blossom Blast Saga" loading="lazy"></div><div class="txt"><div><h3>Blossom Blast Saga</h3><span class="mono">Defold, Lua</span></div><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div></a>
-    <a class="game rv" href="https://www.youtube.com/watch?v=zn697nsIvjA" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">Playsnak</span><img src="img/neon-seoul.jpg" alt="Neon Seoul: Outrun" loading="lazy"></div><div class="txt"><div><h3>Neon Seoul: Outrun</h3><span class="mono">Unity, C#</span></div><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div></a>
-    <a class="game rv" href="https://www.youtube.com/watch?v=WVCUVxXBBS4" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">Playsnak</span><img src="img/wanted-killer.jpg" alt="Wanted Killer VR" loading="lazy"></div><div class="txt"><div><h3>Wanted Killer VR</h3><span class="mono">Unity, C#</span></div><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div></a>
+    <a class="game rv" id="game-craft-world" href="https://www.angrydynomiteslab.com/craft-world/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">VOYA Games</span><img src="img/games/craft-world.jpg" alt="Craft World" loading="lazy"></div><div class="txt"><div class="hd"><h3>Craft World</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Android · iOS · WebGL</span></div><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Node</span><span class="chip">TypeScript</span><span class="chip">AWS</span><span class="chip">Postgres</span><span class="chip">GraphQL</span><span class="chip">Docker</span></div></div></a>
+    <a class="game rv" id="game-candy-crush-jelly-saga" href="https://www.king.com/game/candycrushjelly/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">King</span><img src="img/games/candy-crush-jelly.jpg" alt="Candy Crush Jelly Saga" loading="lazy"></div><div class="txt"><div class="hd"><h3>Candy Crush Jelly Saga</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Android · iOS</span></div><div class="chips"><span class="chip">C++</span><span class="chip">Fiction Factory</span></div></div></a>
+    <a class="game rv" id="game-blossom-blast-saga" href="https://www.king.com/game/blossomblast/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">King</span><img src="img/games/blossom-blast.jpg" alt="Blossom Blast Saga" loading="lazy"></div><div class="txt"><div class="hd"><h3>Blossom Blast Saga</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Android · iOS</span></div><div class="chips"><span class="chip">Defold</span><span class="chip">Lua</span></div></div></a>
+    <a class="game rv" id="game-neon-seoul-outrun" href="https://www.youtube.com/watch?v=zn697nsIvjA" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">Playsnak</span><img src="img/games/neon-seoul.jpg" alt="Neon Seoul: Outrun" loading="lazy"></div><div class="txt"><div class="hd"><h3>Neon Seoul: Outrun</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Steam · SteamVR · Oculus</span></div><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span></div></div></a>
+    <a class="game rv" id="game-wanted-killer-vr" href="https://www.youtube.com/watch?v=WVCUVxXBBS4" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">Playsnak</span><img src="img/games/wanted-killer.jpg" alt="Wanted Killer VR" loading="lazy"></div><div class="txt"><div class="hd"><h3>Wanted Killer VR</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Steam · SteamVR · Oculus</span></div><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span></div></div></a>
   </div>
 </div></section>
 
