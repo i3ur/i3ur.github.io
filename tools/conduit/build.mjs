@@ -117,7 +117,6 @@ function projects(num, label, cls) {
     index.push({ id, title, tagline, year });
     return `  <article class="proj rv" id="${id}">
     <div>
-      <div class="cat mono">${esc(kind || 'Project')}${year ? ` <span>/ ${esc(year)}</span>` : ''}</div>
       <h3>${inline(title)}</h3>
       ${tagline ? `<p class="tagline">${inline(cap(tagline))}</p>` : ''}
       ${lede ? `<p class="lede">${inline(lede)}</p>` : ''}
@@ -137,7 +136,7 @@ ${bullets.map((x) => `        <li><div>${inline(x)}</div></li>`).join('\n')}
     <div><div class="eyebrow mono"><em>[${num}]</em> ${esc(label)}</div><h2>Built on my own time.</h2></div>
   </div>
   <nav class="jump rv" aria-label="Projects">
-${index.map((p, i) => `    <a href="#${p.id}"><span class="mono"><em>${String(i + 1).padStart(2, '0')}</em>${p.year ? esc(p.year) : ''}</span><b>${inline(p.title)}</b><i aria-hidden="true">↓</i></a>`).join('\n')}
+${index.map((p, i) => `    <a href="#${p.id}"><em class="mono">${String(i + 1).padStart(2, '0')}</em>${inline(p.title)}</a>`).join('\n')}
   </nav>
   <div class="projects">
 ${items.join('\n')}
@@ -169,7 +168,7 @@ function games(num, label, cls) {
     ${list ? `<p>Games I worked on at ${esc(list)}.</p>` : ''}
   </div>
   <nav class="jump rv" aria-label="Released games">
-${data.map((r, i) => `    <a href="#game-${slug(r[iName])}"><span class="mono"><em>${String(i + 1).padStart(2, '0')}</em>${esc(r[iStudio] || '')}</span><b>${esc(r[iName])}</b><i aria-hidden="true">↓</i></a>`).join('\n')}
+${data.map((r, i) => `    <a href="#game-${slug(r[iName])}"><em class="mono">${String(i + 1).padStart(2, '0')}</em>${esc(r[iName])}</a>`).join('\n')}
   </nav>
   <div class="games">
 ${cards.join('\n')}

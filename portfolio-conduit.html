@@ -49,22 +49,12 @@ nav.top .in{display:flex;align-items:center;justify-content:space-between;height
 .light .eyebrow{color:var(--dkm)}
 .shead{display:flex;flex-direction:column;align-items:start;gap:18px;margin-bottom:56px}
 .shead p{color:var(--fgm);max-width:60ch;margin:0;font-size:1.05rem}
-/* project jump list */
-.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:-16px 0 40px}
-.jump a{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 48px 18px 18px;border:1px solid var(--lnd);border-radius:14px;background:rgba(255,255,255,.45);text-decoration:none;transition:border-color .2s,background .2s}
-[data-theme=light] .jump a{background:#fff}
-.jump a:hover,.jump a:focus-visible{border-color:var(--or)}
-.jump .mono{display:flex;gap:10px;color:var(--dkm);font-size:.62rem}.jump .mono em{color:var(--or);font-style:normal}
-.jump b{font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
-.jump small{color:var(--dks);font-size:.85rem;line-height:1.4}
-.jump i{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--lnd);font-style:normal;font-size:.8rem;transition:background .2s,color .2s,border-color .2s}
-.jump a:hover i,.jump a:focus-visible i{background:var(--or);border-color:var(--or);color:#fff}
+/* jump links */
+.jump{display:flex;flex-wrap:wrap;gap:8px 28px;margin:-28px 0 40px}
+.jump a{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-weight:500;font-size:.98rem;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .2s,border-color .2s}
+.jump a:hover,.jump a:focus-visible{color:var(--or);border-color:var(--or)}
+.jump em{font-style:normal;color:var(--or);font-size:.62rem}
 .proj,.game{scroll-margin-top:76px}
-.jump{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-section:not(.light) .jump a{border-color:var(--ln);background:var(--ink2)}
-section:not(.light) .jump a:hover,#games .jump a:focus-visible{border-color:var(--or)}
-section:not(.light) .jump .mono{color:var(--fgm)}
-section:not(.light) .jump i{border-color:var(--ln)}
 .light .shead p{color:var(--dkm)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--ln);border-radius:6px;padding:3px 9px;font-size:.75rem;color:var(--fgm)}
@@ -149,7 +139,7 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .job .when::before{content:"";width:6px;height:6px;background:var(--or)}
 .job h3{font-size:1.5rem;margin-bottom:6px}
 .job .role{color:var(--dkm);font-size:.95rem}
-.job p{margin:0 0 18px;color:var(--dks);font-size:1rem;max-width:72ch}
+.job p{margin:0 0 18px;color:var(--dks);font-size:1rem}
 .earlier{display:grid;grid-template-columns:300px 1fr;gap:48px;padding:40px 0 0}
 .earlier h3{font-size:1.5rem}
 .earlier ul{list-style:none;margin:0;padding:0}
@@ -239,14 +229,13 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
     <div><div class="eyebrow mono"><em>[02]</em> Personal projects</div><h2>Built on my own time.</h2></div>
   </div>
   <nav class="jump rv" aria-label="Projects">
-    <a href="#project-career-suite"><span class="mono"><em>01</em>2026</span><b>Career Suite</b><i aria-hidden="true">↓</i></a>
-    <a href="#project-stash"><span class="mono"><em>02</em>2026</span><b>Stash</b><i aria-hidden="true">↓</i></a>
-    <a href="#project-lead-week"><span class="mono"><em>03</em>2026</span><b>Lead Week</b><i aria-hidden="true">↓</i></a>
+    <a href="#project-career-suite"><em class="mono">01</em>Career Suite</a>
+    <a href="#project-stash"><em class="mono">02</em>Stash</a>
+    <a href="#project-lead-week"><em class="mono">03</em>Lead Week</a>
   </nav>
   <div class="projects">
   <article class="proj rv" id="project-career-suite">
     <div>
-      <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Career Suite</h3>
       <p class="tagline">My professional facts, checked once and used everywhere</p>
       <p class="lede">One checked place for my professional facts, and tools that build on it: CVs, job applications and learning.</p>
@@ -266,7 +255,6 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
   </article>
   <article class="proj rv" id="project-stash">
     <div>
-      <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Stash</h3>
       <p class="tagline">Hand-run Google Drive backups with a verified offline copy</p>
       <p class="lede">Replacing a backup habit I never kept up.</p>
@@ -285,7 +273,6 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
   </article>
   <article class="proj rv" id="project-lead-week">
     <div>
-      <div class="cat mono">Side project <span>/ 2026</span></div>
       <h3>Lead Week</h3>
       <p class="tagline">A simulator for your first eight weeks as a tech lead</p>
       <p class="lede">A safe place to make the first mistakes of leading engineers.</p>
@@ -311,11 +298,11 @@ button.copy:focus-visible{outline:2px solid var(--or);outline-offset:2px}
     <p>Games I worked on at VOYA Games, King and Playsnak.</p>
   </div>
   <nav class="jump rv" aria-label="Released games">
-    <a href="#game-craft-world"><span class="mono"><em>01</em>VOYA Games</span><b>Craft World</b><i aria-hidden="true">↓</i></a>
-    <a href="#game-candy-crush-jelly-saga"><span class="mono"><em>02</em>King</span><b>Candy Crush Jelly Saga</b><i aria-hidden="true">↓</i></a>
-    <a href="#game-blossom-blast-saga"><span class="mono"><em>03</em>King</span><b>Blossom Blast Saga</b><i aria-hidden="true">↓</i></a>
-    <a href="#game-neon-seoul-outrun"><span class="mono"><em>04</em>Playsnak</span><b>Neon Seoul: Outrun</b><i aria-hidden="true">↓</i></a>
-    <a href="#game-wanted-killer-vr"><span class="mono"><em>05</em>Playsnak</span><b>Wanted Killer VR</b><i aria-hidden="true">↓</i></a>
+    <a href="#game-craft-world"><em class="mono">01</em>Craft World</a>
+    <a href="#game-candy-crush-jelly-saga"><em class="mono">02</em>Candy Crush Jelly Saga</a>
+    <a href="#game-blossom-blast-saga"><em class="mono">03</em>Blossom Blast Saga</a>
+    <a href="#game-neon-seoul-outrun"><em class="mono">04</em>Neon Seoul: Outrun</a>
+    <a href="#game-wanted-killer-vr"><em class="mono">05</em>Wanted Killer VR</a>
   </nav>
   <div class="games">
     <a class="game rv" id="game-craft-world" href="https://www.angrydynomiteslab.com/craft-world/" target="_blank" rel="noopener"><div class="vis"><span class="pill mono">VOYA Games</span><img src="img/games/craft-world.jpg" alt="Craft World" loading="lazy"></div><div class="txt"><div class="hd"><h3>Craft World</h3><span class="go" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></div><div class="plat"><span class="mono">Platforms</span><span>Android · iOS · WebGL</span></div><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Node</span><span class="chip">TypeScript</span><span class="chip">AWS</span><span class="chip">Postgres</span><span class="chip">GraphQL</span><span class="chip">Docker</span></div></div></a>
