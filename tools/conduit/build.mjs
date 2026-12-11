@@ -288,6 +288,7 @@ ${footerLinks}
 const title = `${name}${info.title ? ` · ${info.title}` : ''}`;
 const description = [name, info.title, info.subtitle].filter(Boolean).join(' · ');
 const html = read('tools/conduit/template.html')
+  .replace('{{style}}', () => read('tools/conduit/style.css'))
   .replace('{{title}}', esc(title))
   .replace('{{description}}', esc(description))
   .replace('{{body}}', body.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"/g, '<a $1href="$2" target="_blank" rel="noopener"'));
